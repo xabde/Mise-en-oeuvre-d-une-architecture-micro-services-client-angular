@@ -1,0 +1,228 @@
+:host {
+  display: block;
+  width: 248px;
+  flex-shrink: 0;
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 20px 20px;
+  background: #102c2e;
+  color: #d5e4e2;
+  overflow-y: auto;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+  gap: 10px;
+}
+.brand-symbol {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #92e2b8;
+  font-size: 24px;
+}
+.brand-period {
+  color: #92e2b8;
+  margin-left: -10px;
+}
+.workspace-switch {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin: 35px 0;
+  padding: 13px 10px;
+  border: 1px solid #365052;
+  border-radius: 9px;
+}
+.workspace-icon {
+  padding: 7px 9px;
+  background: #294346;
+  border-radius: 6px;
+}
+.workspace-switch strong,
+.sidebar-signature strong {
+  display: block;
+  font-size: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+.workspace-switch div > span,
+.sidebar-signature div > span {
+  display: block;
+  margin-top: 3px;
+  color: #a9c0bf;
+  font-size: 11px;
+}
+.nav-label {
+  margin: 0 12px 13px;
+  color: #a9c0bf;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  margin-bottom: 6px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #b9cecb;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.sidebar-link:hover {
+  background: #203f40;
+  color: #fff;
+}
+.sidebar-link.active {
+  background: #b7edcd;
+  color: #123a2f;
+  font-weight: 650;
+}
+.sidebar-link > i {
+  font-size: 17px;
+}
+.sidebar-link .nav-arrow {
+  margin-left: auto;
+  font-size: 13px;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 60px;
+}
+.sidebar-note {
+  border: 1px solid #365052;
+  border-radius: 9px;
+  padding: 17px;
+  margin-bottom: 22px;
+  background: #193638;
+}
+.sidebar-note > i {
+  display: block;
+  color: #92e2b8;
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+.sidebar-note strong {
+  display: block;
+  color: #edf5f3;
+  font-size: 12px;
+}
+.sidebar-note p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #b0c7c4;
+  margin: 8px 0 0;
+}
+.theme-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 12px 4px;
+  color: #d5e4e2;
+  font-size: 12px;
+}
+.theme-switch {
+  width: 30px;
+  padding: 3px;
+  background: #54706d;
+  border-radius: 20px;
+  margin-left: auto;
+}
+.theme-switch span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.theme-switch.enabled {
+  background: #25845c;
+}
+.theme-switch.enabled span {
+  transform: translateX(12px);
+}
+.sidebar-signature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  margin-top: 10px;
+  border-top: 1px solid #365052;
+}
+.signature-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #b7edcd;
+  background: #294346;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.sidebar-signature > i {
+  margin-left: auto;
+  color: #a9c0bf;
+}
+.mobile-bar {
+  display: none;
+}
+@media (max-width: 1023px) {
+  :host {
+    width: auto;
+  }
+  .mobile-bar {
+    display: flex;
+    padding: 14px 20px;
+    background: #102c2e;
+  }
+  .mobile-menu-button {
+    color: white;
+    border: 1px solid #54706d;
+    border-radius: 6px;
+    background: transparent;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  .sidebar {
+    display: none;
+    position: static;
+    width: 100%;
+    padding: 10px 20px 20px;
+  }
+  .sidebar.menu-open {
+    display: flex;
+  }
+  .desktop-brand,
+  .sidebar-note,
+  .workspace-switch,
+  .sidebar-signature {
+    display: none;
+  }
+  .sidebar-bottom {
+    padding-top: 8px;
+  }
+  .nav-label {
+    margin-top: 10px;
+  }
+}
